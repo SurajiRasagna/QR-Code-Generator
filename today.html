@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Model and QR Code Generator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            padding: 10px;
+            margin: 8px;
+            width: 80%;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        #qrcode {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>ID Model and QR Code Generator</h2>
+
+        <input type="text" id="name"
+            placeholder="Enter your name">
+
+        <input type="text" id="id"
+            placeholder="Enter your ID">
+
+        <input type="text" id="role"
+            placeholder="Enter your role">
+
+        <button onclick="generateQR()">
+            Generate QR Code
+        </button>
+
+        <div id="qrcode"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        function generateQR() {
+            let name = document.getElementById("name").value;
+            let id = document.getElementById("id").value;
+            let role = document.getElementById("role").value;
+
+            if (name === "" || id === "" || role === "") {
+                alert("Please fill all the details");
+                return;
+            }
+
+            document.getElementById("qrcode").innerHTML = "";
+
+            let details =
+                "Name: " + name +
+                "\nID: " + id +
+                "\nRole: " + role;
+
+            new QRCode(document.getElementById("qrcode"), {
+                text: details,
+                width: 180,
+                height: 180
+            });
+        }
+    </script>
+
+</body>
+</html>
